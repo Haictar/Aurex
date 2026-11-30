@@ -943,7 +943,7 @@ function updateCounter(angles, assessment) {
     setStage("Hold", "Start the timer and hold your position");
     return;
   }
-  const availableAngles = Object.values(angles).filter((angle) => angle !== null);
+  const availableAngles = Object.values(angles).filter(Number.isFinite);
   if (!availableAngles.length) {
     setStage("No pose", "Move fully into the camera frame");
     return;
@@ -980,7 +980,7 @@ function updateCounter(angles, assessment) {
       }
     }
     if (repsCounted) lastCountTime = now;
-  } else if (angles.left !== null && angles.right !== null) {
+  } else if (availableAngles.length) {
     const average = displayedAngle;
     const startReached = exercise.direction === "decreasing"
       ? average > exercise.downAngle

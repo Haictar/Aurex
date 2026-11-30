@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/static/:path*", "destination": "/static/:path*" },
+    { "source": "/api/status", "destination": "/api/status.py" },
+    { "source": "/api/exercise", "destination": "/api/exercise.py" },
+    { "source": "/api/reset", "destination": "/api/reset.py" }
+  ]
+}

@@ -1,0 +1,10 @@
+.git
+.gitignore
+/venv
+/models
+/app
+/core
+/ui
+/assets
+/__pycache__
+*.pyc

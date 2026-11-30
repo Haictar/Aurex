@@ -1,0 +1,18 @@
+{
+  "daily": {
+    "squat": 20,
+    "pushup": 30,
+    "situp": 30,
+    "bicep_curl": 15,
+    "lateral_raise": 15,
+    "overhead_press": 15,
+    "leg_raise": 15,
+    "knee_raise": 15,
+    "knee_press": 15,
+    "crunch": 15,
+    "pullup": 10
+  },
+  "weekly": {
+    "total_workouts": 5
+  }
+}

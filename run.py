@@ -20,7 +20,7 @@ def main():
     except ImportError as e:
         print(f"Import error: {e}")
         print("Please ensure all dependencies are installed correctly")
-        print("Run: pip install -r requirements.txt")
+        print("Run: pip install -r requirements-desktop.txt")
         sys.exit(1)
     except Exception as e:
         print(f"Startup failed: {e}")

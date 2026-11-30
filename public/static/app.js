@@ -1720,7 +1720,6 @@ function checkWorkoutReminder() {
   try {
     new Notification(translateUiText("Workout reminder"), {
       body: translateUiText("Time to move"),
-      icon: "/aurex-logo.png",
     });
     settings.lastReminderDate = today;
     persistSettings();

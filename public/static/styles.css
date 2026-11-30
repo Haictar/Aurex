@@ -44,15 +44,6 @@ body {
   letter-spacing: -0.5px;
 }
 
-.brand-mark {
-  display: block;
-  width: 36px;
-  height: 36px;
-  object-fit: cover;
-  border-radius: 11px;
-  background: #101010;
-  box-shadow: 0 6px 18px rgba(90, 220, 30, 0.2);
-}
 .mobile-brand { display: none; }
 
 .nav { display: grid; gap: 7px; }
@@ -413,7 +404,6 @@ select {
   .sidebar { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; min-height: 64px; height: 64px; display: block; padding: 8px 12px; border: 0; border-top: 1px solid var(--line); }
   .brand, .side-status { display: none; }
   .mobile-brand { display: flex; align-items: center; gap: 9px; margin: 0 0 12px; color: var(--ink); text-decoration: none; font-size: 17px; font-weight: 850; }
-  .mobile-brand img { width: 32px; height: 32px; border-radius: 9px; object-fit: cover; background: #101010; }
   .nav { display: grid; grid-template-columns: repeat(4, 1fr); }
   .nav-item { min-height: 48px; }
   .content { padding: 18px 14px 84px; }

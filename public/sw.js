@@ -1,13 +1,9 @@
-const CACHE_NAME = "aurex-shell-v8";
+const CACHE_NAME = "aurex-shell-v9";
 const RUNTIME_CACHE = "aurex-runtime-v1";
 const SHELL_ASSETS = [
   "/",
   "/index.html",
   "/manifest.json",
-  "/aurex-icon.svg",
-  "/aurex-icon-192.png",
-  "/aurex-icon-512.png",
-  "/aurex-logo.png",
   "/static/styles.css",
   "/static/app.js",
   "/static/pose-tracker.js",

@@ -4,24 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aurex - AI Workout Coach</title>
+  <meta name="theme-color" content="#7c5cff">
+  <meta name="description" content="A private, browser-based AI workout coach.">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/aurex-logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="/aurex-icon-192.png">
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
   <div class="shell">
     <aside class="sidebar">
       <a class="brand" href="/" aria-label="Aurex home">
-        <span class="brand-mark">A</span>
+        <img class="brand-mark" src="/aurex-logo.png" alt="">
         <span>Aurex</span>
       </a>
       <nav class="nav" aria-label="Main navigation">
         <button class="nav-item active" type="button" data-view="workout"><span class="nav-icon">◉</span><span>Workout</span></button>
         <button class="nav-item" type="button" data-view="progress"><span class="nav-icon">▥</span><span>Progress</span></button>
+        <button class="nav-item" type="button" data-view="profile"><span class="nav-icon">♙</span><span>Profile</span></button>
+        <button class="nav-item" type="button" data-view="plans"><span class="nav-icon">▤</span><span>Plans</span></button>
         <button class="nav-item" type="button" data-view="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
       </nav>
       <div class="side-status"><span class="status-dot"></span><span>Processed on this device</span></div>
     </aside>
 
     <main class="content">
+      <a class="mobile-brand" href="/" aria-label="Aurex home">
+        <img src="/aurex-logo.png" alt="">
+        <span>Aurex</span>
+      </a>
       <section id="workoutPage" class="page-view active">
         <header class="topbar">
           <div><p class="eyebrow">LIVE TRAINING</p><h1>Workout session</h1></div>
@@ -47,6 +58,7 @@
             <div class="video-frame">
               <video id="cameraFeed" autoplay playsinline muted aria-label="Aurex live workout video"></video>
               <canvas id="poseOverlay" aria-hidden="true"></canvas>
+              <div id="formCue" class="form-cue" data-state="neutral" role="status" aria-live="polite" hidden></div>
               <div class="camera-placeholder" id="cameraPlaceholder">
                 <div class="pulse-ring"></div><strong>Camera preview</strong>
                 <span>Starting the browser-based pose tracker...</span>
@@ -55,7 +67,7 @@
           </div>
 
           <aside class="metrics">
-            <article class="metric-card primary">
+            <article class="metric-card primary" id="repMetricCard">
               <p>Completed reps</p><strong id="repCount">0</strong><span id="exerciseName">Squat</span>
               <div class="counter-actions">
                 <button class="button count-button" id="decreaseButton" type="button" aria-label="Decrease count">−</button>
@@ -64,7 +76,28 @@
             </article>
             <article class="metric-card"><p>Current angle</p><strong id="angleValue">--°</strong><span>Live joint angle</span></article>
             <article class="metric-card"><p>Movement stage</p><strong id="stageValue">Ready</strong><span id="stageHint">Move into the exercise position</span></article>
-            <div class="session-actions">
+            <article class="metric-card"><p>Form score</p><strong id="formScoreValue">--</strong><span id="formScoreHint">Average across this set</span></article>
+            <article class="metric-card"><p>Calories</p><strong id="caloriesValue">--</strong><span>MET, profile weight &amp; set duration</span></article>
+            <article class="metric-card hold-timer-card" id="holdTimerCard" hidden>
+              <p>Hold timer</p><strong id="holdTimerValue">00:00</strong><span id="holdTimerHint">Start when you are ready</span>
+              <div class="timer-actions">
+                <button class="button secondary compact" id="holdTimerToggle" type="button">Start</button>
+                <button class="button primary-button compact" id="saveHoldButton" type="button" disabled>Save hold</button>
+              </div>
+            </article>
+            <article class="metric-card guided-card" id="guidedSessionCard" hidden>
+              <p id="guidedPlanLabel">Guided session</p><strong id="guidedStepLabel">Ready</strong>
+              <span id="guidedProgressLabel"></span>
+              <div class="guided-rest" id="guidedRestControls" hidden>
+                <strong id="guidedRestTimer">00:00</strong>
+                <div class="timer-actions">
+                  <button class="button secondary compact" id="addRestButton" type="button">+15 sec</button>
+                  <button class="button secondary compact" id="skipRestButton" type="button">Skip rest</button>
+                </div>
+              </div>
+              <button class="button danger-button compact" id="stopGuidedButton" type="button">End session</button>
+            </article>
+            <div class="session-actions" id="repSessionActions">
               <button class="button secondary" id="resetButton" type="button">Reset count</button>
               <button class="button primary-button" id="confirmButton" type="button">Save workout</button>
             </div>
@@ -80,9 +113,82 @@
           <button class="tab-button" type="button" data-stats-tab="week">This week</button>
           <button class="tab-button" type="button" data-stats-tab="month">This month</button>
           <button class="tab-button" type="button" data-stats-tab="history">History</button>
+          <button class="tab-button" type="button" data-stats-tab="charts">Charts</button>
           <button class="tab-button" type="button" data-stats-tab="goals">Goals</button>
+          <button class="tab-button" type="button" data-stats-tab="achievements">Achievements</button>
         </div>
         <div id="statsContent" class="stats-content"></div>
+      </section>
+
+      <section id="plansPage" class="page-view" hidden>
+        <header class="topbar"><div><p class="eyebrow">TRAIN WITH A PLAN</p><h1>Workout plans</h1></div></header>
+        <section class="stats-card plan-filters">
+          <label for="planGoalFilter">Fitness goal
+            <select id="planGoalFilter">
+              <option value="general_fitness">General fitness</option><option value="weight_loss">Weight loss</option>
+              <option value="muscle_gain">Muscle gain</option><option value="stamina">Stamina</option>
+            </select>
+          </label>
+          <label for="planTimeFilter">Available time
+            <select id="planTimeFilter"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option></select>
+          </label>
+          <p>Choose a level to start a guided routine. Reps, holds, and rest periods advance automatically.</p>
+        </section>
+        <div id="planCards" class="plan-grid"></div>
+        <section class="stats-card"><h2>Weekly schedule</h2><p class="muted-copy">Choose a plan for each day, or mark a day complete manually. Guided sessions update the schedule when finished.</p>
+          <div id="weeklySchedule" class="schedule-list"></div>
+        </section>
+      </section>
+
+      <section id="profilePage" class="page-view" hidden>
+        <header class="topbar"><div><p class="eyebrow">YOUR PERSONAL BASELINE</p><h1>Profile &amp; health estimates</h1></div></header>
+        <div class="profile-layout">
+          <section class="settings-card">
+            <h2>Your profile</h2>
+            <form id="profileForm" class="profile-form">
+              <label>Name<input id="profileName" name="name" maxlength="60" required autocomplete="name"></label>
+              <label>Age<input id="profileAge" name="age" type="number" min="13" max="120" required></label>
+              <label>Gender
+                <select id="profileGender" name="gender" required>
+                  <option value="">Choose one</option><option value="female">Female</option>
+                  <option value="male">Male</option><option value="other">Other / prefer not to say</option>
+                </select>
+              </label>
+              <label>Height (cm)<input id="profileHeight" name="heightCm" type="number" min="100" max="250" step="0.1" required></label>
+              <label>Weight (kg)<input id="profileWeight" name="weightKg" type="number" min="30" max="350" step="0.1" required></label>
+              <label>Fitness level
+                <select id="profileFitnessLevel" name="fitnessLevel">
+                  <option value="beginner">Beginner</option><option value="intermediate">Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                </select>
+              </label>
+              <label>Goal
+                <select id="profileGoal" name="goal">
+                  <option value="weight_loss">Weight loss</option><option value="muscle_gain">Muscle gain</option>
+                  <option value="stamina">Stamina</option><option value="general_fitness">General fitness</option>
+                </select>
+              </label>
+              <label>Activity level
+                <select id="profileActivity" name="activityLevel">
+                  <option value="sedentary">Mostly sitting</option><option value="light">Lightly active</option>
+                  <option value="moderate">Moderately active</option><option value="active">Very active</option>
+                  <option value="very_active">Extra active</option>
+                </select>
+              </label>
+              <button class="button primary-button" type="submit">Save profile</button>
+            </form>
+          </section>
+          <section class="stats-card profile-estimates">
+            <h2>Personal estimates</h2>
+            <div class="profile-result-grid">
+              <article class="summary-card"><p>BMI</p><strong id="bmiValue">--</strong><span id="bmiCategory">Add profile details</span></article>
+              <article class="summary-card"><p>Resting BMR</p><strong id="bmrValue">--</strong><span>Estimated kcal / day</span></article>
+              <article class="summary-card"><p>Daily calories</p><strong id="dailyCaloriesValue">--</strong><span>Estimated maintenance</span></article>
+            </div>
+            <p id="profileTip" class="profile-tip">Add your details to calculate private estimates.</p>
+            <small class="estimate-note">Estimates use BMI and Mifflin-St Jeor equations. They are informational, not medical advice. Profile details stay in this browser.</small>
+          </section>
+        </div>
       </section>
 
       <section id="settingsPage" class="page-view" hidden>
@@ -103,6 +209,27 @@
             <label class="setting-row" for="mirrorToggle"><span><strong>Mirror video</strong><small>Flip the preview horizontally.</small></span><input id="mirrorToggle" type="checkbox" checked></label>
             <label class="setting-row" for="rotationToggle"><span><strong>Portrait view</strong><small>Rotate the preview for portrait camera footage.</small></span><input id="rotationToggle" type="checkbox"></label>
             <label class="setting-row" for="soundToggle"><span><strong>Workout sounds</strong><small>Play the original count, milestone, and goal-complete cues.</small></span><input id="soundToggle" type="checkbox"></label>
+            <label class="setting-row" for="speechToggle"><span><strong>Spoken form cues</strong><small>Read form corrections aloud using your browser's speech engine.</small></span><input id="speechToggle" type="checkbox"></label>
+          </section>
+          <section class="settings-card">
+            <h2>Display &amp; language</h2>
+            <label class="setting-row" for="themeSelect"><span><strong>Theme</strong><small>Follow your system, or choose light or dark mode.</small></span>
+              <select id="themeSelect"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+            </label>
+            <label class="setting-row" for="languageSelect"><span><strong>Language</strong><small>Change the app interface language.</small></span>
+              <select id="languageSelect"><option value="en">English</option><option value="hi">हिन्दी</option></select>
+            </label>
+            <button class="button secondary" id="installAppButton" type="button" hidden>Install Aurex</button>
+          </section>
+          <section class="settings-card">
+            <h2>Workout reminders</h2>
+            <label class="setting-row" for="reminderToggle"><span><strong>Daily reminder</strong><small>Notification reminders run while Aurex is open.</small></span><input id="reminderToggle" type="checkbox"></label>
+            <label class="setting-row" for="reminderTime"><span><strong>Reminder time</strong><small>Choose a local time for your workout reminder.</small></span><input id="reminderTime" type="time" value="18:00"></label>
+          </section>
+          <section class="settings-card">
+            <h2>Export workout history</h2>
+            <p class="muted-copy">Download your browser-stored history. Files remain on your device unless you choose to share them.</p>
+            <div class="export-actions"><button class="button secondary" id="exportCsvButton" type="button">Export CSV</button><button class="button secondary" id="exportJsonButton" type="button">Export JSON</button></div>
           </section>
           <section class="settings-card custom-exercise-card">
             <h2>Custom exercise</h2>
@@ -126,8 +253,8 @@
           </section>
           <section class="settings-card settings-note">
             <h2>Privacy</h2>
-            <p>Pose estimation runs in this browser. Camera frames and saved workout records stay on this device. Your settings and history are stored in this browser only.</p>
-            <button class="button danger-button" id="clearDataButton" type="button">Clear workout history and goals</button>
+            <p>Pose estimation runs in this browser. Camera frames, profile details, and saved workout records stay on this device.</p>
+            <button class="button danger-button" id="clearDataButton" type="button">Clear all local data</button>
           </section>
         </div>
       </section>

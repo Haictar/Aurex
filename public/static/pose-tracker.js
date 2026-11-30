@@ -6,6 +6,12 @@ const POSE_MODELS = {
   heavy: "/models/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.onnx",
 };
 
+async function fetchModelBytes(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Could not load pose model ${url}: ${response.status}`);
+  return response.arrayBuffer();
+}
+
 const DETECTOR_SIZE = 416;
 const POSE_WIDTH = 192;
 const POSE_HEIGHT = 256;
@@ -38,11 +44,15 @@ export class PoseTracker {
     const providers = this.delegate === "GPU" ? ["webgpu", "wasm"] : ["wasm"];
 
     try {
-      this.detector = await this.runtime.InferenceSession.create(DETECTOR_URL, {
+      const [detectorModel, poseModel] = await Promise.all([
+        fetchModelBytes(DETECTOR_URL),
+        fetchModelBytes(POSE_MODELS[this.quality]),
+      ]);
+      this.detector = await this.runtime.InferenceSession.create(detectorModel, {
         executionProviders: providers,
         graphOptimizationLevel: "all",
       });
-      this.pose = await this.runtime.InferenceSession.create(POSE_MODELS[this.quality], {
+      this.pose = await this.runtime.InferenceSession.create(poseModel, {
         executionProviders: providers,
         graphOptimizationLevel: "all",
       });

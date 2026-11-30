@@ -21,6 +21,34 @@
         12,
         14,
         16
+      ],
+      "form_rules": [
+        {
+          "type": "exercise_angle",
+          "direction": "above",
+          "warning": 95,
+          "critical": 110,
+          "when": { "angleMax": 135 },
+          "cue": "Go deeper",
+          "penalty": 18
+        },
+        {
+          "type": "knee_valgus",
+          "direction": "above",
+          "warning": 0.025,
+          "critical": 0.055,
+          "when": { "angleMax": 135 },
+          "cue": "Push your knees out",
+          "penalty": 20
+        },
+        {
+          "type": "torso_lean",
+          "direction": "above",
+          "warning": 30,
+          "critical": 45,
+          "cue": "Keep your chest up",
+          "penalty": 18
+        }
       ]
     },
     "pushup": {
@@ -44,6 +72,25 @@
         6,
         8,
         10
+      ],
+      "form_rules": [
+        {
+          "type": "body_line",
+          "direction": "absolute",
+          "warning": 0.045,
+          "critical": 0.075,
+          "cuePositive": "Hips are sagging - tighten your core",
+          "cueNegative": "Hips are piking - lower your hips",
+          "penalty": 20
+        },
+        {
+          "type": "elbow_width",
+          "direction": "above",
+          "warning": 1.5,
+          "critical": 1.9,
+          "cue": "Keep your elbows closer to your sides",
+          "penalty": 15
+        }
       ]
     },
     "situp": {
@@ -67,6 +114,24 @@
         5,
         11,
         12
+      ],
+      "form_rules": [
+        {
+          "type": "head_forward",
+          "direction": "above",
+          "warning": 0.08,
+          "critical": 0.14,
+          "cue": "Keep your neck neutral",
+          "penalty": 18
+        },
+        {
+          "type": "side_angle_difference",
+          "direction": "above",
+          "warning": 25,
+          "critical": 40,
+          "cue": "Move both sides evenly",
+          "penalty": 12
+        }
       ]
     },
     "bicep_curl": {
@@ -91,6 +156,25 @@
         6,
         8,
         10
+      ],
+      "form_rules": [
+        {
+          "type": "torso_lean",
+          "direction": "above",
+          "warning": 12,
+          "critical": 22,
+          "cue": "Keep your torso still",
+          "penalty": 18
+        },
+        {
+          "type": "exercise_angle",
+          "direction": "above",
+          "warning": 72,
+          "critical": 90,
+          "when": { "angleMax": 120 },
+          "cue": "Curl through the full range",
+          "liveOnly": true
+        }
       ]
     },
     "lateral_raise": {
@@ -114,6 +198,25 @@
         12,
         6,
         8
+      ],
+      "form_rules": [
+        {
+          "type": "side_angle_difference",
+          "direction": "above",
+          "warning": 25,
+          "critical": 40,
+          "cue": "Raise both arms evenly",
+          "penalty": 15
+        },
+        {
+          "type": "exercise_angle",
+          "direction": "below",
+          "warning": 70,
+          "critical": 50,
+          "when": { "angleMin": 30, "angleMax": 80 },
+          "cue": "Control the lowering phase",
+          "liveOnly": true
+        }
       ]
     },
     "overhead_press": {
@@ -137,6 +240,24 @@
         12,
         6,
         8
+      ],
+      "form_rules": [
+        {
+          "type": "torso_arch",
+          "direction": "above",
+          "warning": 12,
+          "critical": 25,
+          "cue": "Keep your ribs down - avoid arching your back",
+          "penalty": 20
+        },
+        {
+          "type": "wrist_stack",
+          "direction": "above",
+          "warning": 0.07,
+          "critical": 0.12,
+          "cue": "Stack your wrists over your elbows",
+          "penalty": 12
+        }
       ]
     },
     "leg_raise": {
@@ -160,6 +281,24 @@
         6,
         12,
         16
+      ],
+      "form_rules": [
+        {
+          "type": "side_angle_difference",
+          "direction": "above",
+          "warning": 25,
+          "critical": 40,
+          "cue": "Keep both legs moving evenly",
+          "penalty": 15
+        },
+        {
+          "type": "knee_lift",
+          "direction": "below",
+          "warning": 0.02,
+          "critical": -0.02,
+          "cue": "Lift both legs with control",
+          "penalty": 12
+        }
       ]
     },
     "knee_raise": {
@@ -183,6 +322,25 @@
         12,
         14,
         16
+      ],
+      "form_rules": [
+        {
+          "type": "knee_lift",
+          "direction": "below",
+          "warning": 0.04,
+          "critical": 0,
+          "when": { "angleMax": 130 },
+          "cue": "Lift your knees higher",
+          "penalty": 15
+        },
+        {
+          "type": "side_angle_difference",
+          "direction": "above",
+          "warning": 25,
+          "critical": 40,
+          "cue": "Lift both knees evenly",
+          "penalty": 12
+        }
       ]
     },
     "knee_press": {
@@ -206,6 +364,24 @@
         11,
         13,
         15
+      ],
+      "form_rules": [
+        {
+          "type": "side_angle_difference",
+          "direction": "above",
+          "warning": 25,
+          "critical": 40,
+          "cue": "Keep both knees aligned",
+          "penalty": 15
+        },
+        {
+          "type": "knee_valgus",
+          "direction": "above",
+          "warning": 0.03,
+          "critical": 0.06,
+          "cue": "Keep your knees tracking over your feet",
+          "penalty": 15
+        }
       ]
     },
     "crunch": {
@@ -230,6 +406,24 @@
         5,
         11,
         15
+      ],
+      "form_rules": [
+        {
+          "type": "head_forward",
+          "direction": "above",
+          "warning": 0.08,
+          "critical": 0.14,
+          "cue": "Keep your neck relaxed",
+          "penalty": 18
+        },
+        {
+          "type": "side_angle_difference",
+          "direction": "above",
+          "warning": 25,
+          "critical": 40,
+          "cue": "Curl up evenly",
+          "penalty": 12
+        }
       ]
     },
     "pullup": {
@@ -254,6 +448,146 @@
         6,
         8,
         10
+      ],
+      "form_rules": [
+        {
+          "type": "leg_swing",
+          "direction": "above",
+          "warning": 0.08,
+          "critical": 0.15,
+          "cue": "Avoid swinging your legs",
+          "penalty": 15
+        },
+        {
+          "type": "side_angle_difference",
+          "direction": "above",
+          "warning": 25,
+          "critical": 40,
+          "cue": "Pull evenly with both arms",
+          "penalty": 12
+        }
+      ]
+    },
+    "plank": {
+      "name_en": "Plank",
+      "exercise_type": "timer",
+      "target_seconds": 30,
+      "down_angle": 165,
+      "up_angle": 180,
+      "keypoints": {
+        "left": [5, 11, 15],
+        "right": [6, 12, 16]
+      },
+      "is_leg_exercise": false,
+      "angle_point": [5, 11, 15],
+      "form_rules": [
+        {
+          "type": "body_line",
+          "direction": "absolute",
+          "warning": 0.05,
+          "critical": 0.09,
+          "cuePositive": "Keep your hips in line",
+          "cueNegative": "Keep your hips in line",
+          "penalty": 18
+        }
+      ]
+    },
+    "wall_sit": {
+      "name_en": "Wall Sit",
+      "exercise_type": "timer",
+      "target_seconds": 30,
+      "down_angle": 115,
+      "up_angle": 170,
+      "keypoints": {
+        "left": [11, 13, 15],
+        "right": [12, 14, 16]
+      },
+      "is_leg_exercise": false,
+      "angle_point": [12, 14, 16],
+      "form_rules": [
+        {
+          "type": "exercise_angle",
+          "direction": "above",
+          "warning": 115,
+          "critical": 130,
+          "when": { "angleMin": 130 },
+          "cue": "Sit a little lower",
+          "liveOnly": true
+        }
+      ]
+    },
+    "lunge": {
+      "name_en": "Lunge",
+      "down_angle": 110,
+      "up_angle": 160,
+      "keypoints": {
+        "left": [11, 13, 15],
+        "right": [12, 14, 16]
+      },
+      "is_leg_exercise": true,
+      "angle_point": [12, 14, 16],
+      "form_rules": [
+        {
+          "type": "knee_valgus",
+          "direction": "above",
+          "warning": 0.03,
+          "critical": 0.06,
+          "when": { "angleMax": 135 },
+          "cue": "Keep your front knee aligned",
+          "penalty": 16
+        },
+        {
+          "type": "torso_lean",
+          "direction": "above",
+          "warning": 35,
+          "critical": 50,
+          "cue": "Keep your torso tall",
+          "penalty": 14
+        }
+      ]
+    },
+    "jumping_jack": {
+      "name_en": "Jumping Jack",
+      "down_angle": 35,
+      "up_angle": 145,
+      "keypoints": {
+        "left": [11, 5, 7],
+        "right": [12, 6, 8]
+      },
+      "is_leg_exercise": false,
+      "angle_point": [12, 6, 8],
+      "form_rules": [
+        {
+          "type": "side_angle_difference",
+          "direction": "above",
+          "warning": 30,
+          "critical": 50,
+          "cue": "Raise both arms evenly",
+          "penalty": 12
+        }
+      ]
+    },
+    "mountain_climber": {
+      "name_en": "Mountain Climber",
+      "down_angle": 155,
+      "up_angle": 95,
+      "angle_direction": "decreasing",
+      "keypoints": {
+        "left": [11, 13, 15],
+        "right": [12, 14, 16]
+      },
+      "is_leg_exercise": true,
+      "angle_point": [12, 14, 16],
+      "form_rules": [
+        {
+          "type": "body_line",
+          "direction": "absolute",
+          "warning": 0.06,
+          "critical": 0.1,
+          "cuePositive": "Keep your hips steady",
+          "cueNegative": "Keep your hips steady",
+          "penalty": 15
+        }
       ]
     }
   }

@@ -1,0 +1,22 @@
+{
+  "name": "Aurex - AI Workout Coach",
+  "short_name": "Aurex",
+  "description": "A private, browser-based AI workout coach.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f7fb",
+  "theme_color": "#7c5cff",
+  "icons": [
+    {
+      "src": "/aurex-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/aurex-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
